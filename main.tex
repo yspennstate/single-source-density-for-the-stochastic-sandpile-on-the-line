@@ -1,0 +1,1154 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{intersectiontext}{22C2}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfglyphtounicode{coproducttext}{2210}
+\pdfglyphtounicode{coproductdisplay}{2210}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{angbracketleftbig}{27E8}
+\pdfglyphtounicode{angbracketleftBig}{27E8}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightbig}{27E9}
+\pdfglyphtounicode{angbracketrightBig}{27E9}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorleftBig}{230A}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorleftBigg}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{floorrightBig}{230B}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{floorrightBigg}{230B}
+\pdfglyphtounicode{ceilingleftbig}{2308}
+\pdfglyphtounicode{ceilingleftBig}{2308}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingleftBigg}{2308}
+\pdfglyphtounicode{ceilingrightbig}{2309}
+\pdfglyphtounicode{ceilingrightBig}{2309}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{ceilingrightBigg}{2309}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{mapsto}{21A6}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfgentounicode=1
+\fi
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\op}{o_{\Prob}}
+\title{Single-source density for the stochastic sandpile on the line}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Place $n$ particles at the origin of the integer line. Each unstable
+site topples by sending two particles independently to fair neighboring
+sites. We prove that the mass divided by the number of sites visited
+converges in probability to a constant strictly between $4/5$ and
+$49/50$. The two endpoints, divided by $n$, converge to opposite
+limits. The density is the same as the limiting stationary density
+in the driven interval model. In the proof, a spatial recursion with
+signed formal heights lets us join paths at a crossing. Counting
+distinct states reached by a prescribed sequence of heights gives
+the upper bound on the density.
+\end{abstract}
+
+\section{The model and the result}\label{sec:model}
+\leavevmode\phantomsection\label{nt:33}Start with $n\ge1$ particles at $0$ on $\Z$ and none elsewhere.
+\leavevmode\phantomsection\label{nt:34}A legal toppling removes two particles from a site with at least two,
+sending each independently one step left or right with equal probabilities.
+\leavevmode\phantomsection\label{nt:36}Let $A_n$ be the set of all sites visited up to stabilization, including
+\leavevmode\phantomsection\label{nt:37}the initial site. Write $b_+$ and $b_-$ for the distances to its
+right and left endpoints.
+
+\begin{theorem}\label{main}
+\leavevmode\phantomsection\label{nt:41}The system stabilizes almost surely. There is a deterministic constant
+$\rho$ with $4/5<\rho<49/50$ such that, in probability as $n\to\infty$,
+\[
+ \frac{n}{|A_n|}\ \longrightarrow\ \rho,\qquad
+ \frac{b_+}{n},\,\frac{b_-}{n}\ \longrightarrow\ \frac{1}{2\rho}.
+\]
+\leavevmode\phantomsection\label{nt:47}In terms of the stationary maximum $D_m$ of Section~\ref{sec:stationary},
+$\rho=\sup_{m\ge1}\E D_m/m$.
+\end{theorem}
+
+Theorem~\ref{main} proves the single-source limit in
+Conjecture~5.6 of~\cite{CKSU}. In Section~\ref{sec:driven} we
+identify this limit with the stationary density of the driven
+interval model, using the interval theorem of~\cite{Cutoff}.
+Its equality with the fixed-energy critical density remains open.
+
+\paragraph{Earlier work.}
+Beck-Tiefenbach, Kaiser and \"Uberbacher~\cite{BKS} prove a limit
+shape for a different rule in which each of the two neighbors
+receives one particle according to an independent Bernoulli trial.
+For the fair two-particle rule here, Podder and Rolla~\cite{PR}
+study fixation and Hoffman, Hu, Richey and Rizzolo~\cite{HHRR}
+prove that the fixed-energy threshold is strictly less than one.
+For activated random walk, Hoffman, Johnson and Junge~\cite{HJJ}
+use a spatial recursion to relate the growth problem to the density
+problem. Forien~\cite{For} gives another superadditivity argument
+for that model.
+
+\paragraph{Plan of the proof.}
+Read the stacks on each side of the origin inwards. We bound the
+toppling counts using formal heights that may be negative but
+never exceed one. This one-sided constraint lets a stationary path
+switch to a real profile at a crossing. First we study the stationary
+recursion and the number of distinct states it reaches. Then we use
+short blocks to construct bounds on topplings. A comparison of first
+moments on the two sides bounds the distance traveled. For the reverse
+inequality we show that a finite family of stationary paths intercepts
+every sufficiently massive binary profile with high probability.
+The table after the references links the notation to the proof.
+
+\section{Toppling bounds on one side}\label{sec:bounds}
+\leavevmode\phantomsection\label{nt:82}Assign independent stacks of pairs of fair directions to the sites, using
+\leavevmode\phantomsection\label{nt:83}one successive pair at each toppling. On either side write $x$ for distance
+from $0$. Let $R_x(u),L_x(u)$ count emissions away from and toward $0$
+in the first $u$ pairs at $x$, respectively, and $S_x(u)=R_x(u)-L_x(u)$.
+The outward increments are $0,1,2$ with probabilities $1/4,1/2,1/4$.
+Deleting zeros gives jumps of size one or two with probabilities $2/3,1/3$.
+\leavevmode\phantomsection\label{nt:88}The probability $a_k$ of hitting $k\ge0$ is therefore
+\begin{equation}\label{hit}
+ a_k=\tfrac34+\tfrac14(-1/3)^k,
+\end{equation}
+by $3a_k=2a_{k-1}+a_{k-2}$ for $k\ge2$, with $a_0=1$, $a_1=2/3$.
+\leavevmode\phantomsection\label{nt:93}The first crossing time $\tau(k)=\min\{u\ge0:R(u)\ge k\}$ has mean at most $4k/3$
+by the waiting times for positive jumps. For a fresh stack, dropping
+the site subscript, optional stopping gives
+\begin{equation}\label{stop}
+ \E S(\tau(k))=0,\quad
+ \E S(\tau(k))^2=2\E\tau(k),\quad
+ \E L(\tau(k))=\E R(\tau(k))\le k+1 .
+\end{equation}
+\leavevmode\phantomsection\label{nt:101}Indeed the signed increments have mean zero and variance two, and
+the stopped sums converge in $L^2$ by integrability of $\tau(k)$.
+
+\leavevmode\phantomsection\label{nt:104}On $[1,b]$ choose nonnegative integer counts $u_x$ with $R_b(u_b)=0$.
+\leavevmode\phantomsection\label{nt:105}Set $L_{b+1}(u_{b+1})=0$ and define fluxes and formal heights by
+\begin{equation}\label{bonds}
+ F_x=R_x(u_x)-L_{x+1}(u_{x+1})\quad(1\le x\le b),\qquad
+ s_x=F_{x-1}-F_x\quad(1\le x\le b).
+\end{equation}
+\leavevmode\phantomsection\label{nt:110}Here the integer $F_0=C$ specifies the total formal mass since $F_b=0$.
+Call these data a certificate if $s_x\le1$ throughout. For $x\ge2$
+\leavevmode\phantomsection\label{nt:112}the height equals $R_{x-1}(u_{x-1})+L_{x+1}(u_{x+1})-2u_x$.
+The heights can be negative.
+
+\leavevmode\phantomsection\label{nt:115}Before the first toppling on this side exceeding a prescribed count,
+there is no exit on this side. A candidate site $x\ge2$ has used its
+full count and received at most its formal incoming emissions, so
+its height is at most one. Thus an excess can occur only at $1$.
+\leavevmode\phantomsection\label{nt:119}There, writing $K$ for the actual mass on this open half-line just
+before the excess, the outward count from the origin into the side
+\leavevmode\phantomsection\label{nt:121}is $K+L_1(u_1)$. The height at $1$ is at most $K-F_1$.
+Since $F_1=C-s_1\ge C-1$, a first excess requires
+\begin{equation}\label{excess}
+ K\ge C+1.
+\end{equation}
+
+\leavevmode\phantomsection\label{nt:127}One binary construction starts at $u_b=0$ and works inwards. Given $F_x,u_x$
+for $x\ge2$, try $R_{x-1}(u_{x-1})=F_x+L_x(u_x)+1$.
+Use the first hit if possible. A miss crosses from one below the target
+to one above, so in that case use the index just before the crossing.
+\leavevmode\phantomsection\label{nt:131}These choices give $s_x=1,0$, respectively. Set $s_1=1$.
+Since the target is determined before the new stack is exposed,
+\eqref{hit} gives conditional success probability at least $2/3$.
+\leavevmode\phantomsection\label{nt:134}Consequently $C$ dominates one plus a binomial variable with $b-1$
+trials of parameter $2/3$, by sequential coupling. For fixed $n$ both
+sides almost surely have certificates with $C\ge n$ for all large $b$,
+by summability of the binomial lower tails. By \eqref{excess} they bound
+all topplings on the sides, and their finite possible returns bound
+the topplings at $0$. This proves stabilization. The toppling counts
+of any stabilizing legal sequence bound every other legal sequence
+by the same first-excess argument applied on the whole line.
+Thus the used stack prefixes and their visited set are independent of
+the order, and $A_n$ is an interval.
+
+\section{A stationary signed maximum}\label{sec:stationary}
+\leavevmode\phantomsection\label{nt:146}Read rows from the outer end inwards. Given a flux $q_{i-1}$ and
+inward count $v_{i-1}$, choose a point $(r_i,v_i)$ of row $i$
+and set
+\begin{equation}\label{rule}
+ q_i=r_i-v_{i-1},\qquad q_i-q_{i-1}\le1 .
+\end{equation}
+\leavevmode\phantomsection\label{nt:152}For a real stack the row consists of all $(R(u),L(u))$, $u\ge0$.
+A new row in \eqref{bonds} has $q_i=F_{x-1}$, $v_i=L_{x-1}(u_{x-1})$
+when the preceding state is $(F_x,L_x(u_x))$.
+The increment in \eqref{rule} is then the height $s_x$.
+
+\leavevmode\phantomsection\label{nt:157}For a stationary row use a two-sided sequence of individual directions
+indexed by $\Z$. Mark direction zero as outward, bringing the outward
+coordinate to a chosen integer $B$. All other directions are independent
+and fair. The two integer coordinates increase by one in the indicated
+direction at each step, with the inward coordinate initially specified
+up to translation. By default take both coordinates zero just after
+\leavevmode\phantomsection\label{nt:163}the marked step, so $B=0$. Retain the endpoints of steps of one parity chosen
+independently and uniformly. The points are ordered in both coordinates
+and consecutive differences are $(0,2),(1,1)$ or $(2,0)$.
+
+\begin{lemma}\label{row}
+\leavevmode\phantomsection\label{nt:168}For every integer $k$, the first retained point with outward coordinate
+at least $k$ has outward coordinate $k+\xi(k)$, where
+$\Prob(\xi(k)=1)=1/4$ and $\Prob(\xi(k)=0)=3/4$. Subsequent pairs
+are fresh independent fair pairs, independent of the overshoot.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:174}The counts of inward steps between successive outward steps are
+independent geometric counts on $\{0,1,\ldots\}$ of mean one and
+variance two, in both directions from the marked outward step.
+Reindexing at the outward step that brings the coordinate to $k$
+therefore leaves independent fair future steps. Conditional on the
+whole sequence, the parity relative to this step remains uniform.
+The first retained point is at this step or one step later.
+Overshoot occurs precisely in the latter case with an outward next
+step. In either case the unused future is fresh.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:185}Take independent rows with integer starting data. From $q_0=v_0=0$, let $D_m$ be the maximum
+$q_m$ allowed by \eqref{rule}, and $D_0=0$. Binary increments always
+give a possible path since the row cannot skip consecutive integers.
+\leavevmode\phantomsection\label{nt:188}A path with nonnegative gain over $m$ rows has each increment at least
+$1-m$, as each other increment is at most one. Restriction to
+$[-m,1]$ thus gives the same maximum. Each target has almost surely
+finitely many points, so this is a finite search.
+
+\leavevmode\phantomsection\label{nt:193}More generally, from any fixed initial data $(q_0,v_0)$ the maximum
+gain $q_m-q_0$ has law $D_m$. Indeed, conditional on previous rows
+there are finitely many proposed targets $v_{i-1}+q_{i-1}+s$ for
+increments $s\in[-m,1]\cap\Z$. At their minimum, Lemma~\ref{row}
+specifies the overshoot and the subsequent pairs. Subtracting the
+inward coordinate at this crossing from every output leaves a row
+transition depending only on target differences and the fresh row
+law. Common shifts of entering fluxes and inward counts preserve all
+target differences. This also permits the inward translation to depend
+on the current row, provided successive rows remain independent.
+In particular, the law of the maximum gain is independent of $B$.
+The same reasoning applies to descendants of one state selected
+using only the preceding rows.
+
+\begin{lemma}\label{limit}
+\leavevmode\phantomsection\label{nt:208}For $d_m=\E D_m/m$ and $\rho=\sup_{m\ge1}d_m$,
+$D_m/m\to\rho$ in probability and in mean.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:212}Select an optimum after $l$ rows using those rows only. Its optimal
+continuation on $m$ new rows adds an independent gain of law $D_m$.
+\leavevmode\phantomsection\label{nt:214}Hence $D_{l+m}$ dominates a sum of independent scores of lengths $l,m$.
+\leavevmode\phantomsection\label{nt:215}Repeating any fixed length with $d_m>\rho-\epsilon/2$ and using
+nonnegative gain on the remainder, the variance bound for independent
+bounded scores gives $\Prob(D_l/l<\rho-\epsilon)\to0$ as $l\to\infty$.
+Since $0\le D_l/l\le1$, the expected negative part of $D_l/l-\rho$
+vanishes. Its expected positive part is at most the expected negative
+\leavevmode\phantomsection\label{nt:220}part by definition of $\rho$. Finally $d_1=3/4$ by testing the higher
+target in Lemma~\ref{row}, so $3/4\le d_m\le\rho\le1$.
+\end{proof}
+
+\section{Two bounds on the density}\label{sec:gap}
+We first prove the bounds using only the stationary recursion. Their
+application to the visited interval uses the convergence proved below.
+The difference between counting paths and counting distinct states
+matters even for one prescribed sequence of increments.
+
+\subsection{The points at a given level}
+\leavevmode\phantomsection\label{nt:231}In one row let $G_\ell$ count the inward steps between the outward
+steps that reach $\ell$ and $\ell+1$. With the default origin, let
+\leavevmode\phantomsection\label{nt:233}$H(0)=0$ and $H(\ell+1)-H(\ell)=G_\ell$. The $G_\ell$ are independent
+with $\Prob(G_\ell=j)=2^{-j-1}$ for integers $j\ge0$, including on
+\leavevmode\phantomsection\label{nt:235}the negative side of the marked step. Choose an independent fair
+\leavevmode\phantomsection\label{nt:236}bit $p$ for the row. Its possible inward counts at level $\ell$ are
+\[
+ I_\ell=\{v\in\Z:H(\ell)\le v\le H(\ell+1),\quad
+                      \ell+v\equiv p\pmod 2\}.
+\]
+Indeed the sum of the coordinates increases by one at each step.
+\leavevmode\phantomsection\label{nt:242}Write $\delta_\ell\in\{0,1\}$ for the adjustment to $H(\ell)$
+needed for the parity condition. For any one fixed level this
+adjustment is fair and independent of the entire sequence of gaps.
+\leavevmode\phantomsection\label{nt:245}The target is missed precisely when $\delta_\ell=1$ and $G_\ell=0$.
+Thus $\Prob(I_\ell\ne\varnothing)=3/4$, and
+\[
+ \E|I_\ell|=\tfrac12\E(G_\ell+1)=1.
+\]
+
+\subsection{A policy that retains several choices}
+\leavevmode\phantomsection\label{nt:252}Suppose we have paths reaching the same flux $q$ and the $r$ inward
+counts $v,v+2,\ldots,v+2(r-1)$, with $r\ge1$. Initially there is
+just the count zero and the flux is zero. To gain one, examine the
+\leavevmode\phantomsection\label{nt:255}targets $v+q+1,v+q+3,\ldots,v+q+2r-1$ in increasing order. At the
+first hit, keep all points of that target. If every target misses,
+use the level just below the first target, keeping all its points
+and gaining zero. The last choice works because successive levels
+cannot both miss. At each stage the retained points can be reached
+by actual paths, since the chosen target specifies its predecessor.
+
+\leavevmode\phantomsection\label{nt:262}Condition on the history through the previous row. The first target
+misses with probability $1/4$. Following a miss at $\ell$, the target
+at $\ell+2$ misses if and only if $G_{\ell+1}$ is even and
+$G_{\ell+2}=0$. Those two gaps are fresh. Their joint event has
+probability $(2/3)(1/2)=1/3$. In making this calculation one may
+sample the adjustment at the first target independently of all gaps
+and then propagate the parity. Consequently the chance of zero gain is
+\[
+ \tfrac14(1/3)^{r-1}.
+\]
+
+\leavevmode\phantomsection\label{nt:273}Let $R$ be the number of points kept in the new row. On a hit at
+$\ell$, once the earlier misses and the adjustment at $\ell$ are
+given, the gap at $\ell$ is constrained only by $G_\ell\ge\delta_\ell$.
+The excess has the original geometric law. On failure at all targets,
+write $\ell$ for the first one. The upper endpoint $H(\ell)$ has
+the right parity for level $\ell-1$ and $G_{\ell-1}$ is independent
+of all the failures. Counting back from that endpoint gives the
+\leavevmode\phantomsection\label{nt:280}same law for $R$ in this case. In either case
+\[
+ \Prob(R\ge j)=4^{1-j}\qquad(j=1,2,\ldots).
+\]
+\leavevmode\phantomsection\label{nt:284}After the first row the unconditional failure probability in each
+row is therefore
+\[
+ \sum_{j\ge1}\tfrac34(1/4)^{j-1}\tfrac14(1/3)^{j-1}
+    =\tfrac9{44}.
+\]
+The expected score of this policy in $m$ rows is
+$3/4+(m-1)35/44$. Comparing with $\E D_m$ and letting $m$ tend
+to infinity gives $\rho\ge35/44$.
+
+
+\subsection{A gain from a second choice}
+A small change takes the lower bound past $4/5$. Use the policy
+once and then work in pairs of rows. Within a pair start with
+the same policy. The following change can increase a score of
+\leavevmode\phantomsection\label{nt:299}one to two. In the first row require $r\ge2$ and exactly one
+point at the first high target $k=v+q+1$. Write $u$ for its
+\leavevmode\phantomsection\label{nt:301}inward count. If $u+2$ occurs at level $k+2$, we have a second
+path with flux $q+1$, now through the previous count $v+2$.
+\leavevmode\phantomsection\label{nt:303}In the second row the original policy tries $t=u+q+2$. If $t$
+misses, try $t+2$ before falling back to $t-1$. Keep all points
+at the selected level. In every other case retain the original policy.
+
+For a fresh first row the chance of a singleton at $k$ is
+\leavevmode\phantomsection\label{nt:308}$(3/4)(3/4)=9/16$. Conditional on this, $h=H(k+1)-u$ takes values
+zero and one with probabilities $2/3$ and $1/3$, by conditioning
+\leavevmode\phantomsection\label{nt:310}the geometric excess on being at most one. Put $w=h+G_{k+1}$.
+The chances that $w$ equals $0,1,2$ are $1/3,1/3,1/6$.
+The point $u+2$ has the prescribed parity at $k+2$. It occurs
+precisely when $w\le2$ and $G_{k+2}\ge 2-w$. The conditional
+probability is thus
+\[
+ \tfrac13\cdot\tfrac14+\tfrac13\cdot\tfrac12+\tfrac16=\tfrac5{12}.
+\]
+In a fresh second row, the chance that $t$ misses and $t+2$ hits
+is $(1/4)(2/3)=1/6$ by the preceding miss calculation.
+
+The number of points kept after a pair still has the law of $R$.
+Indeed, on the extra hit the adjustment at $t+2$ is determined
+before testing its gap, whose geometric excess is then fresh.
+If the extra target misses, the gap at $t-1$ remains independent
+of both misses. This also shows why a trial on the higher side
+does not bias the fallback. The remaining outcomes use the old
+rule. In particular each pair begins with $\Prob(r\ge2)=1/4$.
+\leavevmode\phantomsection\label{nt:328}The unmodified pair on these same rows has mean score $2(35/44)$.
+The gain has mean
+\[
+ \tfrac14\cdot\tfrac9{16}\cdot\tfrac5{12}\cdot\tfrac16=\tfrac5{512}.
+\]
+\leavevmode\phantomsection\label{nt:333}Adding expectations over pairs, ignoring at most one final row
+on which a nonnegative gain is possible, gives
+\[
+ \rho\ge \tfrac{35}{44}+\tfrac5{1024}
+        =\tfrac{9015}{11264}>\tfrac45 .
+\]
+
+\subsection{Loss of distinct states}
+\leavevmode\phantomsection\label{nt:341}Fix in advance a word of integer increments $s_1,\ldots,s_m\le1$.
+\leavevmode\phantomsection\label{nt:342}The flux is now fixed at each time. After a prefix, let $U$ be the
+set of distinct attainable inward counts. These counts all have
+one parity. Indeed that is true initially, targets in the next row
+are a common translate of the counts, and the parity bit of that
+\leavevmode\phantomsection\label{nt:346}row then fixes the output parity. Let
+\[
+ N=|U|,\qquad J=|\{v\in U:v+2\in U\}|.
+\]
+\leavevmode\phantomsection\label{nt:350}Write $N',J'$ for the corresponding counts after one more prescribed
+increment. Conditioning on all rows seen so far, we claim
+\begin{equation}\label{twoest}
+ \E[N'\mid U]\le N-J/4,\qquad
+ \E[J'\mid U]\ge (N+J)/4 .
+\end{equation}
+For the first inequality each target contributes one point in
+expectation before identifications. Targets $\ell$ and $\ell+2$
+have a common point exactly when $G_{\ell+1}=0$ and their touching
+endpoint is retained. This has probability $1/4$. Add the targets
+in order. Each such overlap with the preceding target loses at
+least one point, even if several successive sets touch at the
+same point. This gives the first inequality.
+
+\leavevmode\phantomsection\label{nt:364}For the second inequality a single target contributes
+$(|I_\ell|-1)_+$ pairs at distance two internally, of mean
+$1-3/4=1/4$. Distinct targets cannot contribute the same internal
+pair, since their intervals meet in at most one point.
+There is a further contribution if the last point at $\ell$ and
+the first at $\ell+2$ exist and have difference two. Such a pair
+straddles a strict gap between consecutive target sets. It cannot
+be internal or counted at another gap.
+
+\leavevmode\phantomsection\label{nt:373}To compute its probability, put $g=G_{\ell+1}$. Round the right
+\leavevmode\phantomsection\label{nt:374}endpoint of the first interval down by $a\in\{0,1\}$ and the left
+endpoint of the second up by $b\in\{0,1\}$ to the required parity.
+We need $g+a+b=2$ with $G_\ell\ge a$ and $G_{\ell+2}\ge b$.
+Given all the gaps the first rounding bit is fair, and the second
+equals it for even $g$ and is opposite for odd $g$. When $g=0$
+both adjustments must be one, giving probability
+$(1/2)(1/2)(1/2)^2=1/16$ including the probability of $g=0$.
+When $g=1$ just one adjustment is needed, giving $(1/4)(1/2)=1/8$.
+When $g=2$ both must be zero, giving $(1/8)(1/2)=1/16$.
+The sum is $1/4$. Linearity of expectation proves \eqref{twoest}.
+
+\leavevmode\phantomsection\label{nt:385}Take $c=(3-\sqrt5)/2$, $\lambda=1-c/4=(5+\sqrt5)/8$.
+As $\lambda c=(1+c)/4$, \eqref{twoest} gives
+\[
+ \E[N'-cJ'\mid U]\le \lambda(N-cJ).
+\]
+At the start $N-cJ=1$ and whenever the word survives,
+$N-cJ\ge(1-c)N\ge1-c$. Its survival probability is at most
+$\lambda^m/(1-c)$ by iteration.
+
+\subsection{Summing over words}
+\leavevmode\phantomsection\label{nt:395}Write $e_i=1-s_i$ for each nonnegative integer deficit.
+\leavevmode\phantomsection\label{nt:396}If $D_m\ge(1-\alpha)m$, a word survives with $\sum_i e_i\le\alpha m$.
+\leavevmode\phantomsection\label{nt:397}For $0<z<1$ the number of such words is at most
+$z^{-\alpha m}(1-z)^{-m}$ by summing $z^{\sum_i e_i}$. Hence
+\[
+ \Prob(D_m\ge(1-\alpha)m)
+ \le (1-c)^{-1}\left(\frac{\lambda z^{-\alpha}}{1-z}\right)^m .
+\]
+For $z=1/51$ and $\alpha=1/50$ the base is strictly below one.
+Indeed $\sqrt5<2.24$ gives $\lambda<181/200$, and
+$51\cdot9231^{50}<10000^{50}$. By continuity the base remains
+below one for some $\alpha>1/50$. Lemma~\ref{limit} now implies
+$\rho\le1-\alpha<49/50$.
+
+
+\section{Certificates attaining the block means}\label{sec:lower}
+\leavevmode\phantomsection\label{nt:411}For a certificate write $W(j)=\sum_{x=1}^b(x-j)_+s_x$, where
+$y_+=\max(y,0)$.
+\begin{lemma}\label{blocks}
+\leavevmode\phantomsection\label{nt:414}For fixed $m\ge1$ there are certificates with $u_b=0$ satisfying
+\[
+ C=d_m b+\op(b),\qquad W(0)=d_m b^2/2+\op(b^2),\qquad
+ \sum_{x>j}S_x(u_x)=\op(b^2)
+\]
+for each deterministic cut $0\le j<b$, possibly varying with $b$.
+\leavevmode\phantomsection\label{nt:420}Here $\op(r)$ denotes an error whose ratio to $r$ tends to zero
+in probability, and site sums on a side stop at $b$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:424}Begin with $F_b=u_b=0$ and divide the next $b-1$ stacks into successive
+\leavevmode\phantomsection\label{nt:425}blocks of $m$ from outside in. At entering flux $F<m^2$ take the
+binary choices of Section~\ref{sec:bounds} throughout the block. Otherwise
+maximize the gain over increments in $[-m,1]\cap\Z$ using the real
+stacks. Fix a maximizing path, with ties decided using only the rows
+\leavevmode\phantomsection\label{nt:429}so far. Use binary choices for any remainder and put $s_1=1$.
+
+\leavevmode\phantomsection\label{nt:431}A block gain lies in $[0,m]$ and has conditional expectation at least
+$2m/3$, by comparison with the binary choices on the same stacks.
+At $F\ge m^2$ all targets are at least $F-m^2$. At each least proposed
+target couple the real and stationary overshoots, using common future
+pairs. By \eqref{hit} and Lemma~\ref{row}, conditional on agreement so
+far the mismatch probability is at most $3^{-(F-m^2)}/4$. Until a
+mismatch all relative state sets agree, since a common inward translation
+cancels. A union bound over rows and the range of the optimum show
+that the conditional mean differs from $md_m$ by at most
+$m^2 3^{-(F-m^2)}/4$.
+
+Subtract the conditional means from the complete block gains.
+\leavevmode\phantomsection\label{nt:443}The sum of these martingale differences has variance $O_m(b)$,
+or $O_m(b^3)$ when weighted by a representative site coordinate per
+\leavevmode\phantomsection\label{nt:445}block. For any fixed $\alpha>0$ less than one, the first fraction
+$\alpha$ of blocks attains any fixed flux threshold with probability
+tending to one, by the conditional lower bound and Chebyshev's
+inequality. The flux never decreases at block boundaries. Thus, for
+any tolerance, choose $\alpha$ small and the threshold large to make
+the normalized mean errors negligible within that tolerance.
+Replacing individual site weights by the representative costs
+$O_m(b)$ in the moment since $|s_x|\le m$. The remainder and the
+innermost height cost $O_m(1)$ in mass and $O_m(b)$ in the moment.
+This gives the first two assertions.
+
+\leavevmode\phantomsection\label{nt:456}For the last assertion expose whole rows in order. In each new row
+use the crossing of the minimum proposed target as a reference.
+For an optimizing block include every partial path, before choosing
+the final maximizer. Thus every reference target is measurable with
+respect to the preceding rows.
+\leavevmode\phantomsection\label{nt:461}In a binary greedy row include both binary targets. If the target
+span is $H$, all candidate indices lie between this reference and
+the first crossing of one more than the largest target. Conditionally
+on earlier rows the expected window length is at most $4(H+1)/3$.
+The output inward span is at most twice the window length.
+Within a block all proposed fluxes belong to $[F-m^2,F+m]$,
+so the next target span is at most the inward span plus $m^2+m$.
+At a block start there is a single entering state. Iteration for
+fixed $m$ bounds the expected window length by $O_m(1)$, even for
+indices selected using subsequent rows of that block.
+
+By \eqref{stop} the reference inward count has conditional mean at
+most the minimum target plus one. The next minimum target is at most
+this inward count plus twice the window length and $b+m$, also at
+a block boundary. Thus the expected reference targets are $O_m(b^2)$.
+The signed counts at the references are martingale differences in
+the row exposure order, with sum of variances $O_m(b^3)$ by
+\eqref{stop}. Replacing all references by the selected indices costs
+$O_m(b)$ in expected absolute error by the window estimate and the
+bound two on a signed increment. Both bounds hold beyond any
+deterministic cut. Chebyshev's and Markov's inequalities finish the proof.
+\end{proof}
+
+\begin{lemma}\label{radius}
+\leavevmode\phantomsection\label{nt:485}For fixed $m\ge1$, $\epsilon>0$, put
+$b=\lceil(1/(2d_m)+\epsilon)n\rceil$. Then
+$\Prob(A_n\subseteq[-b,b])\to1$.
+\end{lemma}
+\begin{proof}
+Use a legal order depending only on revealed instructions. Stop at
+stabilization or the first exit, including its toppling. The sum of
+squared particle positions gains two in conditional expectation per
+\leavevmode\phantomsection\label{nt:493}toppling and is bounded up to this stop by $n(b+1)^2$. First stopping
+also at a deterministic horizon gives expected duration at most
+$n(b+1)^2/2$ by monotone convergence. Signed displacements from any
+deterministic set of sites form a stopped martingale with conditional
+variance at most two per step. Its maximum absolute value is
+\leavevmode\phantomsection\label{nt:498}$\op(n^2)$ by the $L^2$ maximal inequality. We use this for the total
+displacement and finitely many sets on the two sides.
+
+Choose certificates from Lemma~\ref{blocks} on both sides. Suppose
+\leavevmode\phantomsection\label{nt:502}the first excess is on side $+$, and consider the instant just before
+\leavevmode\phantomsection\label{nt:503}it. No exit has occurred. Write $K_\pm$ for actual masses on the
+\leavevmode\phantomsection\label{nt:504}open half-lines and $M_\pm(j)$ for their moments with weights
+\leavevmode\phantomsection\label{nt:505}$(x-j)_+$ in distance coordinates. Use subscripts also for the two
+certificates. An actual moment equals outward emissions across the
+cut from $j$ plus signed displacement from sites beyond $j$.
+\leavevmode\phantomsection\label{nt:508}For $j\ge1$ the corresponding formal identity is
+\[
+ W(j)=R_j(u_j)+\sum_{x>j} S_x(u_x)
+\]
+\leavevmode\phantomsection\label{nt:512}by summing \eqref{bonds}. At $j=0$ the formal outward injection is
+$C+L_1(u_1)$. The actual injection on side $+$ is $K_++L_1(u_1)$
+by the first-excess condition. Consequently
+\[
+ M_+(0)-W_+(0)=K_+-C_++\op(n^2)\ge-\op(n^2)
+\]
+by \eqref{excess}. The total signed displacement gives
+$M_+(0)-M_-(0)=\op(n^2)$ and the certificates give
+$W_+(0)-W_-(0)=\op(n^2)$. Hence $M_-(0)\ge W_-(0)-\op(n^2)$.
+All errors in these comparisons on the excess event are bounded by
+unconditional certificate errors and stopped maxima.
+
+\leavevmode\phantomsection\label{nt:524}Fix $0<\delta<\min(\epsilon,1/4)$, and $j=\lfloor\delta n\rfloor$.
+For large $n$, $1\le j<b$. The opposite outward count at $j$ is at
+most its prescribed value, so $M_-(j)\le W_-(j)+\op(n^2)$. Also
+\[
+ M_-(0)-M_-(j)\le jK_-,\quad
+ W_-(0)-W_-(j)=jC_- -\sum_{x=1}^j(j-x)s_x\ge j(C_- -j),
+\]
+using only $s_x\le1$. Division by $j$ gives $K_-\ge C_- -j-\op(n)$.
+Thus an excess on either side forces
+\[
+ n\ge K_++K_-\ge 2d_m b-j-\op(n).
+\]
+The deterministic gap is at least $(2d_m\epsilon-\delta)n>0$.
+An exit requires an excess, proving the lemma.
+\end{proof}
+
+Since $|A_n|\le 2b+1$ on containment, first taking a fixed $m$
+with $d_m$ close to $\rho$ and then $\epsilon$ small gives
+\begin{equation}\label{lowerdensity}
+ \Prob(n/|A_n|<\rho-\gamma)\longrightarrow0\qquad(\gamma>0).
+\end{equation}
+
+\section{Embedding real profiles in stationary rows}\label{sec:upper}
+\leavevmode\phantomsection\label{nt:547}Call a certificate binary if $s_x\in\{0,1\}$ for all $x$. Write
+$C_b^\star$ for the largest mass of any binary certificate on $[1,b]$.
+Here $u_b$ may be positive if $R_b(u_b)=0$. The all-zero certificate
+\leavevmode\phantomsection\label{nt:550}exists and the mass is bounded by $b$. For a binary certificate P
+\leavevmode\phantomsection\label{nt:551}number the real rows $i=1,\ldots,b$ with $x=b+1-i$ and write
+\[
+ (r_i^P,v_i^P)=(R_x(u_x),L_x(u_x)),\qquad q_i^P=F_x .
+\]
+\leavevmode\phantomsection\label{nt:555}Then $q_1^P=v_0^P=0$, $q_i^P=r_i^P-v_{i-1}^P$,
+\leavevmode\phantomsection\label{nt:556}and $q_b^P=C-s_1\ge C-1$. The increments after the first row
+are binary.
+
+\begin{lemma}\label{splice}
+\leavevmode\phantomsection\label{nt:560}Suppose paths A and P follow \eqref{rule} and their points in row $i$
+\leavevmode\phantomsection\label{nt:561}belong to the same ordered row. If
+$v_{i-1}^A\le v_{i-1}^P$ and $v_i^A>v_i^P$, following A before row $i$
+and P from row $i$ onwards preserves \eqref{rule}.
+The final flux is at least that of P.
+\end{lemma}
+\begin{proof}
+The strict inequality forces $r_i^A\ge r_i^P$. The only flux changed
+from the retained pieces is
+\[
+ q_i^P\le r_i^P-v_{i-1}^A\le q_i^A.
+\]
+The upper bound gives the increment constraint at $i$ from A.
+The lower bound gives the constraint at $i+1$ from P if that row
+exists, and otherwise gives the final comparison.
+\end{proof}
+
+\subsection{Aligning the coordinates}
+\leavevmode\phantomsection\label{nt:578}Take $B=\lceil4\log b/\log 3\rceil$ for $b\ge2$.
+In each row couple the stationary overshoot at $B$ to the real one
+at $B$ with mismatch probability $3^{-B}/4$, by \eqref{hit} and
+Lemma~\ref{row}. Sample the histories through these crossings
+conditionally on the overshoots, and use the same fresh subsequent
+pairs. Translate the stationary inward coordinate so that at this
+first crossing it agrees with the real inward count, even on mismatch.
+\leavevmode\phantomsection\label{nt:585}Use independent couplings across rows. With probability $1-O(b^{-3})$,
+every real point with outward coordinate at least $B$ occurs with
+the same coordinates in the corresponding stationary row.
+Indeed this holds from the common first crossing onwards, and no
+earlier point can have outward coordinate at least $B$.
+
+\leavevmode\phantomsection\label{nt:591}Let $V(k)$ denote the stationary inward coordinate at the first
+\leavevmode\phantomsection\label{nt:592}crossing of the integer $k$, possibly negative. There is an absolute
+constant $c$ such that
+\begin{equation}\label{noise}
+ |\E(V(k)-k)|\le3,\qquad
+ \E[(V(k)-k)^2]\le c(1+B+|k|).
+\end{equation}
+Indeed $V(B)$ is the real crossing count, so \eqref{stop} bounds
+its mean error by one and second moment of the error by $O(B+1)$.
+In $V(k)-V(B)$ the contribution between the corresponding outward
+steps is a sum of $|k-B|$ independent geometric counts of mean one
+and variance two, with sign given by $k-B$. Rounding each endpoint
+to the retained parity adds an error at most one at each end.
+The second-moment bound follows by squaring the sum of the three
+errors. No independence from the real crossing count is needed.
+
+\leavevmode\phantomsection\label{nt:607}For deterministic integers $F=O(b)$, $v_0=O(b^2)$, start a stationary
+\leavevmode\phantomsection\label{nt:608}path A at $q_0=F,v_0$ and always take the first crossing of
+\leavevmode\phantomsection\label{nt:609}$k_i=v_{i-1}+q_{i-1}$. Then
+\begin{equation}\label{path}
+ v_t=v_0+Ft+t^2/8+\op(b^2)\qquad(0\le t\le b)
+\end{equation}
+uniformly in time. In fact the increments of $q_i$ are independent
+Bernoulli variables of mean $1/4$ since each target is known before
+\leavevmode\phantomsection\label{nt:615}its row is exposed. Also $|q_i|\le |F|+b$. With $e_i=\E|v_i|$,
+\eqref{noise} and Cauchy--Schwarz give
+\[
+ e_i\le e_{i-1}+O(b)+O(\sqrt{b+e_{i-1}})
+     \le (1+c'/b)e_{i-1}+O(b)
+\]
+\leavevmode\phantomsection\label{nt:621}for a constant $c'$, so $\max_i e_i=O(b^2)$ by iteration.
+In $v_i-k_i$ the conditional means are bounded by three and the
+centered partial sums have expected squared maximum $O(b^3)$ by
+\eqref{noise} and the martingale maximal inequality. The centered
+flux process $q_i-F-i/4$ has expected squared maximum $O(b)$.
+Summing $v_i-v_{i-1}=q_{i-1}+v_i-k_i$ gives \eqref{path}.
+These estimates hold under the unconditional coupling law.
+
+\subsection{A bound simultaneous over real profiles}
+\leavevmode\phantomsection\label{nt:630}For any deterministic nonnegative integer bounds $d_i'$ on the
+\leavevmode\phantomsection\label{nt:631}fluxes of P, all such P satisfy $v_i^P\le Y_i$ where
+\begin{equation}\label{envelope}
+ Y_0=0,\qquad Y_i=\sum_{j=1}^{Y_{i-1}+d_i'+1}G_{i,j}.
+\end{equation}
+\leavevmode\phantomsection\label{nt:635}Here $G_{i,j}$ counts the inward half steps before outward half
+step $j$ since the preceding outward step, starting at the beginning
+of real row $i$ for $j=1$. The independent fair emissions within
+each pair may be retained in their original order.
+Indeed an endpoint with outward count at most $Y_{i-1}+d_i'$
+strictly precedes the next outward step. This proves the bound by
+induction, even if the profile uses information from all the stacks.
+The $G_{i,j}$ are independent geometric counts of mean one and variance
+\leavevmode\phantomsection\label{nt:643}two. By conditioning on $Y_{i-1}$,
+\[
+ \E Y_t=\sum_{i=1}^t(d_i'+1),\qquad
+ \operatorname{Var}(Y_t)=2\sum_{i=1}^t\E Y_i.
+\]
+In particular if $d_i'=O(b)$ and $t\le b$, the variance is $O(b^3)$.
+
+\begin{lemma}\label{cap}
+\leavevmode\phantomsection\label{nt:651}For each $\gamma>0$, $\Prob(C_b^\star>(\rho+\gamma)b)\to0$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:654}Fix $0<\delta<1/10$, and put $F=\lfloor\delta b\rfloor$,
+\leavevmode\phantomsection\label{nt:655}$h=\lfloor F/10\rfloor$. For all sufficiently large $b$ consider
+the positive multiples $T$ of $h$ up to $b/2$. Their number is
+bounded for fixed $\delta$. For each $T$ take path A of \eqref{path}
+\leavevmode\phantomsection\label{nt:658}with initial flux $F$ and
+\[
+ v_0=-FT-\lfloor T^2/8\rfloor-\lfloor Fh/2\rfloor .
+\]
+\leavevmode\phantomsection\label{nt:662}Thus simultaneously over the grid
+\[
+ v_T^A=-Fh/2+\op(b^2),\qquad
+ v_{T+h}^A\ge Fh/2-\op(b^2).
+\]
+\leavevmode\phantomsection\label{nt:667}From each such start the optimal final flux has law $F+D_b$.
+\leavevmode\phantomsection\label{nt:668}By Lemma~\ref{limit}, for fixed $\epsilon>0$ all these optima are
+at most $F+(\rho+\epsilon)b$ with probability tending to one.
+
+\leavevmode\phantomsection\label{nt:671}Take any P with mass $C>2b/3$. For large $b$ the flux first reaches
+$B$ at some row $\tau\le b/3+B+1$, since $q_b^P\ge C-1$ and later
+increments are at most one. Round $\tau$ up to the next grid point
+\leavevmode\phantomsection\label{nt:674}$T$ including equality. Then $T\le b/2$ for large $b$, and for all $i$
+\[
+ q_i^P\le B+(i-T+h)_+ .
+\]
+\leavevmode\phantomsection\label{nt:678}For each deterministic $T$ use this right side as $d_i'$ in
+\eqref{envelope}. Chebyshev's inequality and the finite grid give
+simultaneously for all these P
+\[
+ v_{T+h}^P\le b(B+1)+2h(2h+1)/2+\op(b^2).
+\]
+\leavevmode\phantomsection\label{nt:684}Since $Fh/2-2h^2\ge3h^2$ and $h/b\to\delta/10>0$,
+with probability tending to one $v_T^A<0\le v_T^P$ and
+$v_{T+h}^A>v_{T+h}^P$ for every such comparison.
+
+On coupling agreement the P points from $\tau$ onwards occur in the
+stationary rows because $r_i^P\ge q_i^P\ge B$ there.
+At the first strict crossing after $T$, Lemma~\ref{splice} gives
+a stationary path from the designated start with final flux at least
+$C-1$. In particular the gain is positive for large $b$, so the
+finite restriction on increments used to compute $D_b$ is respected.
+All comparisons use simultaneous events for deterministic starts
+and bounds, without conditioning on $\tau$. It follows that
+$\Prob(C_b^\star>F+(\rho+\epsilon)b+1)\to0$.
+Masses at most $2b/3$ satisfy the same upper bound automatically.
+Taking $\delta+\epsilon<\gamma$ proves the lemma.
+\end{proof}
+
+\section{From capacities to the visited interval}\label{sec:endpoints}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Stabilization follows from Section~\ref{sec:bounds}, and \eqref{lowerdensity}
+gives one side of convergence. On either side of the origin the
+actual stabilizing counts restricted to its visited length $b$ give
+a binary certificate. Indeed conservation across each bond gives
+\eqref{bonds} with $F_x$ the final mass at distances greater than $x$
+on that side, and no emissions go beyond its endpoint.
+The capacity is nondecreasing in length on fixed stacks by extending
+\leavevmode\phantomsection\label{nt:710}a certificate with a vacant outer site of count zero. Set $C_0^\star=0$.
+
+By Lemma~\ref{radius} both endpoint distances $b_+,b_-$ are at most
+\leavevmode\phantomsection\label{nt:713}$2n$ with probability tending to one. Fix $0<\eta<1$ and round each
+positive distance up to a multiple of $\lfloor\eta n\rfloor$.
+There are boundedly many possible rounded lengths, all tending to
+infinity, so Lemma~\ref{cap} applies simultaneously on both sides
+at tolerance $\eta$. The origin holds at most one particle. Thus
+with probability tending to one
+\[
+ n\le1+(\rho+\eta)(b_++b_-+2\eta n).
+\]
+Since $|A_n|=1+b_++b_-\ge n$, division by $|A_n|$ and then
+$\eta\downarrow0$ prove the other side of convergence.
+
+\leavevmode\phantomsection\label{nt:725}For the endpoint claim put $a=1/(2\rho)$. For each $\gamma>0$,
+choose a fixed $m$ with $1/(2d_m)<a+\gamma/3$ and apply
+Lemma~\ref{radius} with $\epsilon=\gamma/3$. Thus with probability
+tending to one each of $b_+/n$ and $b_-/n$ is at most $a+\gamma$.
+Their sum converges to $2a$ in probability by the density assertion.
+It follows that each converges to $a$, as claimed.
+\end{proof}
+
+\section{The driven interval has the same limiting density}\label{sec:driven}
+\leavevmode\phantomsection\label{nt:734}Consider the interval with sites $0,\ldots,M$ and sinks at $0$ and
+$M$, for $M\ge2$. At each time add one particle at a site chosen
+uniformly from all $M+1$ sites and stabilize. A particle reaching
+\leavevmode\phantomsection\label{nt:737}a sink disappears. Write $\pi_M$ for the stationary law on the
+\leavevmode\phantomsection\label{nt:738}interior, $S_{M-1}$ for its particle count and $t_M(\varepsilon)$
+for the least number of additions after which the law from every
+\leavevmode\phantomsection\label{nt:740}initial stable state is within total variation distance $\varepsilon$
+\leavevmode\phantomsection\label{nt:741}of $\pi_M$. Here total variation means half the sum of absolute
+differences of probabilities.
+
+\begin{theorem}\label{same}
+For each fixed $0<\varepsilon<1$,
+\[
+ S_{M-1}/(M-1)\longrightarrow\rho\ \text{in probability},\qquad
+ t_M(\varepsilon)/M\longrightarrow\rho.
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~1 and the spatial maximum in Section~3 of~\cite{Cutoff}
+\leavevmode\phantomsection\label{nt:754}give these two limits with constant $\sup_{m\ge1}\E X_m/m$, where
+$X_m$ is the interval score. We identify the entire sequence of
+finite scores. By the translation lemma there, choose zero initial
+data and zero inputs in the interval recursion.
+
+\leavevmode\phantomsection\label{nt:759}Use the same gaps and parity bits as in Section~\ref{sec:gap}. The
+interval construction uses pairs $(L_i,R_i)$ with $R_i\in I_{L_i}$.
+Indeed each gap counts the inward steps between two successive
+outward steps. Even the gap immediately before the marked outward
+step has the geometric law, since the preceding fair steps are
+independent. The parity on step indices becomes the parity of the
+sum of the coordinates. This constructs the required independent
+columns simultaneously.
+
+\leavevmode\phantomsection\label{nt:768}In the notation of the interval recursion, put $L_i=r_i$,
+$R_i=v_i$, $s_i=q_i$ and $R_0=s_0=0$. The restrictions there are
+\[
+ s_i=L_i-R_{i-1},\qquad y_{i-1}=s_i-s_{i-1}\le1 .
+\]
+These are exactly \eqref{rule}. The interval score telescopes to
+\leavevmode\phantomsection\label{nt:774}$s_m=q_m$. Both sets of paths allow signed increments. Dropping
+an increment below $1-m$ from the search cannot remove an optimum,
+since such a path scores less than zero. Thus $X_m=D_m$ in this
+coupling for every $m$. Taking the supremum of the expected scores
+per row proves the assertion.
+\end{proof}
+
+The comparison uses only finite paths. It gives no criterion for
+fixation in the infinite system started at positive density. That
+is the missing equality in Conjecture~5.6 of~\cite{CKSU}.
+
+\section{Open problems}
+\begin{enumerate}
+\item Does the fixed-energy critical density agree with the two
+densities identified here? Repeated visits to a single site in an
+infinite initial configuration are the issue. Our comparison controls
+a spatial maximum for a finite number of rows.
+\item How quickly do the expected scores per row approach their
+supremum? Concatenating blocks gives a lower bound. A bound on what
+one loses by resetting the choice of path at the block boundary could
+give a matching upper estimate.
+\item What is the fluctuation scale for the length of the visited
+interval? The block argument averages over independent new stacks,
+but the optimum within each block depends on its entering flux.
+Taking a block length fixed before the mass grows gives no fluctuation bound on a specific smaller scale.
+\item How far does the midpoint of the visited interval move? The
+moment comparison bounds the difference of the endpoint distances
+on the scale of the initial mass. At smaller scales the random
+imbalance of emissions at the origin can matter.
+\item What happens if each toppling sends one particle in each
+direction with a higher probability, keeping reflection symmetry?
+The height equations persist. The independent geometric gaps and
+the fair choice of parity used to count attainable states would
+need to be replaced.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proof uses no external data or computer calculation. The
+\href{https://github.com/yspennstate/single-source-density-for-the-stochastic-sandpile-on-the-line}{repository for this paper}
+contains the source and the compiled paper. The research used
+Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+The wider research project uses multiple AI agents, Claude (Anthropic) and Codex (OpenAI),
+connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}.
+See also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author directed a project on AI-assisted mathematical research
+and authorized publication. The question comes from
+Campailla, Kaiser, Sava-Huss and \"Uberbacher~\cite{CKSU}.
+An OpenAI Codex session developed the proof of convergence,
+including the signed maximum, the moment comparison and the crossing
+argument. Its preliminary work gave a policy retaining consecutive
+choices and a density estimate by merging coincident outputs.
+A separate Codex session checked the original convergence proof.
+A further Codex session read that proof, checked references, developed
+the quantitative bounds in Section~\ref{sec:gap}, compared the two
+stationary constructions, and prepared the paper and notation table.
+The earlier independent check covered convergence only.
+The new estimates use an extra choice after a miss and track
+adjacent pairs of attainable counts. Small probability calculations
+were also checked by enumeration. No proof assistant was used.
+The author takes responsibility for the claims, references
+and any remaining errors.
+
+\begin{thebibliography}{10}
+\bibitem{CKSU} C. Campailla, R. Kaiser, E. Sava-Huss and J. \"Uberbacher,
+\emph{Stochastic sandpile on $\Z$ mixes in linear time},
+\href{https://arxiv.org/abs/2612.07571v1}{arXiv:2612.07571v1}, 2026.
+\bibitem{BKS} D. Beck-Tiefenbach, R. Kaiser and J. \"Uberbacher,
+\emph{Limit shape of single-source stochastic sandpiles with $p$-topplings on $\Z$},
+\href{https://arxiv.org/abs/2605.10361v1}{arXiv:2605.10361v1}, 2026.
+\bibitem{PR} M. Podder and L. T. Rolla,
+\emph{Uniform threshold for fixation of the stochastic sandpile model on the line},
+\href{https://arxiv.org/abs/2001.04268v1}{arXiv:2001.04268v1}, 2020.
+\bibitem{HHRR} C. Hoffman, Y. Hu, J. Richey and D. Rizzolo,
+\emph{Active phase for the stochastic sandpile on $\Z$},
+\href{https://arxiv.org/abs/2212.08293v1}{arXiv:2212.08293v1}, 2022.
+\bibitem{HJJ} C. Hoffman, T. Johnson and M. Junge,
+\emph{The density conjecture for activated random walk}, \href{https://arxiv.org/abs/2406.01731}{arXiv:2406.01731}, 2024.
+\bibitem{For} N. Forien, \emph{A new proof of superadditivity and of the
+density conjecture for activated random walks on the line}, \href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}, 2025.
+\bibitem{Cutoff} Y.~Shmalo, \emph{Total variation cutoff for the stochastic
+sandpile on an interval}, 2026.
+\href{https://github.com/yspennstate/total-variation-cutoff-for-the-stochastic-sandpile-on-an-interval/blob/main/main.pdf}{Preprint}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+October 2026. \href{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}{Manuscript and materials}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+
+\clearpage
+\section*{Table of notation}\label{tab:notation}
+\noindent Entries follow the argument. The section number opens the section and the page number opens the passage defining the symbol. Where a symbol changes meaning, look for its entry in the relevant section.
+\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
+\hline
+\textbf{Symbol} & \textbf{Meaning in this passage} & \textbf{Where defined} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table of notation} (continued)}\\[3pt]
+\hline
+\textbf{Symbol} & \textbf{Meaning in this passage} & \textbf{Where defined} \\
+\hline
+\endhead
+\hline
+\endfoot
+$n$ & Number of particles initially at the origin. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:33]{p.\,\pageref*{nt:33}} \\[1pt]
+$0,\Z$ & Origin and integer line. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:33]{p.\,\pageref*{nt:33}} \\[1pt]
+$\text{legal toppling}$ & Removal of two particles from a site holding at least two, with independent fair jumps. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:34]{p.\,\pageref*{nt:34}} \\[1pt]
+$A_n$ & Interval of sites visited up to stabilization. The origin is included. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:36]{p.\,\pageref*{nt:36}} \\[1pt]
+$b_+, b_-$ & Distances from zero to the right and left ends of the visited interval. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:37]{p.\,\pageref*{nt:37}} \\[1pt]
+$\rho$ & Limit in probability of the occupied fraction of the visited interval. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:41]{p.\,\pageref*{nt:41}} \\[1pt]
+$\lvert A_n\rvert$ & Number of sites visited. Vertical bars denote cardinality for finite sets. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:41]{p.\,\pageref*{nt:41}} \\[1pt]
+$\longrightarrow$ & Here, convergence in probability as the initial mass grows. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:41]{p.\,\pageref*{nt:41}} \\[1pt]
+$\E,\sup$ & Expectation and least upper bound. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:47]{p.\,\pageref*{nt:47}} \\[1pt]
+$D_m$ & Maximum gain in $m$ stationary rows. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:47]{p.\,\pageref*{nt:47}} \\[1pt]
+$x$ & Distance from the origin on a fixed side. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:82]{p.\,\pageref*{nt:82}} \\[1pt]
+$u,u_x$ & Number of topplings in a stack prefix, or the chosen count at distance $x$. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:83]{p.\,\pageref*{nt:83}} \\[1pt]
+$R_x(u), L_x(u)$ & Particles sent away from and toward the origin, respectively. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:83]{p.\,\pageref*{nt:83}} \\[1pt]
+$S_x(u)$ & Outward count minus inward count, with the sign taken on the chosen side. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:83]{p.\,\pageref*{nt:83}} \\[1pt]
+$k,a_k$ & Integer target and probability of hitting it exactly with the outward count. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:88]{p.\,\pageref*{nt:88}} \\[1pt]
+$\tau(k)$ & First number of pairs at which the outward count reaches or passes $k$. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:93]{p.\,\pageref*{nt:93}} \\[1pt]
+$R,L,S$ & Counts for a fresh stack with the site index suppressed. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:93]{p.\,\pageref*{nt:93}} \\[1pt]
+$L^2$ & Space of random variables with finite second moment. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:101]{p.\,\pageref*{nt:101}} \\[1pt]
+$b,[1,b]$ & Number of sites on the side and the integer segment on which counts are prescribed. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:104]{p.\,\pageref*{nt:104}} \\[1pt]
+$L_{b+1}$ & Inward term just beyond the last site, set equal to zero. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:104]{p.\,\pageref*{nt:104}} \\[1pt]
+$R_b(u_b),u_b$ & Outward emissions at the last site and its toppling count. Only the emissions have to vanish. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:104]{p.\,\pageref*{nt:104}} \\[1pt]
+$F_x$ & Net outward flux across the bond from $x$ to $x+1$. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:105]{p.\,\pageref*{nt:105}} \\[1pt]
+$s_x$ & Formal height, the drop of the flux across the site. It can be negative. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:105]{p.\,\pageref*{nt:105}} \\[1pt]
+$L_{x+1},u_{x+1}$ & Inward emission function and toppling count at the next site farther from zero. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:105]{p.\,\pageref*{nt:105}} \\[1pt]
+$F_0=C,F_b$ & Total formal mass and outer flux. The latter vanishes. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:110]{p.\,\pageref*{nt:110}} \\[1pt]
+$\text{certificate}$ & Counts with zero outward emissions at the boundary and all formal heights at most one. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:110]{p.\,\pageref*{nt:110}} \\[1pt]
+$R_{x-1},u_{x-1}$ & Outward emission function and toppling count at the preceding site. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:112]{p.\,\pageref*{nt:112}} \\[1pt]
+$\text{first excess}$ & First attempt to topple at a site beyond its prescribed count. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:115]{p.\,\pageref*{nt:115}} \\[1pt]
+$K$ & Actual mass on the open half-line just before that excess. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:119]{p.\,\pageref*{nt:119}} \\[1pt]
+$F_1$ & Flux from site one toward site two in distance coordinates. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:121]{p.\,\pageref*{nt:121}} \\[1pt]
+$s_x\in\{0,1\}$ & Binary heights obtained by aiming one unit above the current flux requirement. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:127]{p.\,\pageref*{nt:127}} \\[1pt]
+$s_1$ & Formal height at site one, set to one in the binary construction. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:131]{p.\,\pageref*{nt:131}} \\[1pt]
+$b-1,\,2/3$ & Trial count and lower success probability in the binomial comparison. & \hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\enspace\hyperref[nt:134]{p.\,\pageref*{nt:134}} \\[1pt]
+$i$ & Row index increasing toward the origin. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:146]{p.\,\pageref*{nt:146}} \\[1pt]
+$q_i$ & Flux upon leaving row $i$. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:146]{p.\,\pageref*{nt:146}} \\[1pt]
+$r_i,v_i$ & Outward and inward coordinates of the chosen point in row $i$. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:146]{p.\,\pageref*{nt:146}} \\[1pt]
+$q_{i-1},v_{i-1}$ & Flux and inward count on entering the row. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:146]{p.\,\pageref*{nt:146}} \\[1pt]
+$F_{x-1},L_{x-1}$ & Flux and inward count after processing site $x-1$ on a real stack. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:152]{p.\,\pageref*{nt:152}} \\[1pt]
+$B$ & Outward level reached by the marked step, zero in the default coordinates. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:157]{p.\,\pageref*{nt:157}} \\[1pt]
+$\text{retained point}$ & Endpoint of a step whose index has the chosen parity of its row. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:163]{p.\,\pageref*{nt:163}} \\[1pt]
+$k,\xi(k)$ & Requested integer level and overshoot of its first retained crossing. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:168]{p.\,\pageref*{nt:168}} \\[1pt]
+$\Prob$ & Probability under the stack or row law in use. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:168]{p.\,\pageref*{nt:168}} \\[1pt]
+$\text{geometric count}$ & Number of inward steps before the next outward step, starting at zero. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:174]{p.\,\pageref*{nt:174}} \\[1pt]
+$m,D_m,D_0$ & Number of rows, maximum final flux from zero, and zero score at length zero. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:185]{p.\,\pageref*{nt:185}} \\[1pt]
+$q_0,v_0$ & Starting flux and inward coordinate, both zero for the defining maximum. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:185]{p.\,\pageref*{nt:185}} \\[1pt]
+$1-m,\,[-m,1]$ & Lowest possible increment for a nonnegative total, and a sufficient finite search range. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:188]{p.\,\pageref*{nt:188}} \\[1pt]
+$q_m-q_0$ & Gain in flux from a general starting state. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:193]{p.\,\pageref*{nt:193}} \\[1pt]
+$s$ & A proposed signed increment, contributing to a proposed target. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:193]{p.\,\pageref*{nt:193}} \\[1pt]
+$v_{i-1}+q_{i-1}+s$ & Outward coordinate required to realize that increment. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:193]{p.\,\pageref*{nt:193}} \\[1pt]
+$d_m,\rho$ & Expected gain per row and the supremum of these means over all positive lengths. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:208]{p.\,\pageref*{nt:208}} \\[1pt]
+$l,D_{l+m}$ & Length of the first block and maximum on the concatenated blocks. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:212]{p.\,\pageref*{nt:212}} \\[1pt]
+$D_l$ & Best score on a first block of length $l$. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:214]{p.\,\pageref*{nt:214}} \\[1pt]
+$\epsilon$ & Positive tolerance in the lower-tail comparison. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:215]{p.\,\pageref*{nt:215}} \\[1pt]
+$d_1$ & Mean optimum in one row, equal to $3/4$. & \hyperref[sec:stationary]{\S\,\ref*{sec:stationary}}\enspace\hyperref[nt:220]{p.\,\pageref*{nt:220}} \\[1pt]
+$\ell,G_\ell$ & Outward level and number of inward steps before reaching the next outward level. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:231]{p.\,\pageref*{nt:231}} \\[1pt]
+$H(\ell)$ & Inward coordinate on first reaching the level by an outward step, before the parity restriction. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:231]{p.\,\pageref*{nt:231}} \\[1pt]
+$j$ & Possible number of inward steps in one gap. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:233]{p.\,\pageref*{nt:233}} \\[1pt]
+$p$ & Independent, uniformly chosen parity bit for a row. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:235]{p.\,\pageref*{nt:235}} \\[1pt]
+$I_\ell$ & Set of all retained inward counts at level $\ell$. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:236]{p.\,\pageref*{nt:236}} \\[1pt]
+$v$ & Candidate inward coordinate at that level. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:236]{p.\,\pageref*{nt:236}} \\[1pt]
+$\delta_\ell$ & Zero or one added to the lower endpoint to meet the parity condition. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:242]{p.\,\pageref*{nt:242}} \\[1pt]
+$I_\ell=\varnothing$ & Missed target, with zero gap and wrong starting parity. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:245]{p.\,\pageref*{nt:245}} \\[1pt]
+$q,r$ & Current common flux and number of retained consecutive choices. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:252]{p.\,\pageref*{nt:252}} \\[1pt]
+$v,v+2(r-1)$ & First and last available inward counts before the next trial. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:252]{p.\,\pageref*{nt:252}} \\[1pt]
+$v+q+1$ & First target that would increase the flux by one. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:255]{p.\,\pageref*{nt:255}} \\[1pt]
+$G_{\ell+1},G_{\ell+2}$ & Two fresh gaps used to test the next target after a miss. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:262]{p.\,\pageref*{nt:262}} \\[1pt]
+$R$ & Number of choices retained after one trial. This is distinct from the real outward count. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:273]{p.\,\pageref*{nt:273}} \\[1pt]
+$j$ & Minimum number of retained points in the tail formula. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:280]{p.\,\pageref*{nt:280}} \\[1pt]
+$9/44,35/44$ & Failure and success probabilities after the first row under the initial policy. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:284]{p.\,\pageref*{nt:284}} \\[1pt]
+$k,u$ & First target for a gain and its unique inward point in the improvement event. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:299]{p.\,\pageref*{nt:299}} \\[1pt]
+$k+2,u+2$ & Alternative level and required inward point in the first row of the pair. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:301]{p.\,\pageref*{nt:301}} \\[1pt]
+$t$ & Second target based on the first path in the pair. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:303]{p.\,\pageref*{nt:303}} \\[1pt]
+$t+2,t-1$ & Extra target and fallback target after the second miss trial. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:303]{p.\,\pageref*{nt:303}} \\[1pt]
+$h$ & Unused part of the first gap above its sole retained point. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:308]{p.\,\pageref*{nt:308}} \\[1pt]
+$w$ & Displacement from that point to the start of the alternative interval. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:310]{p.\,\pageref*{nt:310}} \\[1pt]
+$5/512$ & Expected extra gain per pair from the additional trial. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:328]{p.\,\pageref*{nt:328}} \\[1pt]
+$9015/11264$ & Resulting lower bound on the limiting density. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:333]{p.\,\pageref*{nt:333}} \\[1pt]
+$s_i$ & Prescribed signed increment in a fixed word of length $m$. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:341]{p.\,\pageref*{nt:341}} \\[1pt]
+$s_1,s_m$ & First and last prescribed increments of the word. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:341]{p.\,\pageref*{nt:341}} \\[1pt]
+$U$ & Set of distinct inward coordinates attainable after the current prefix. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:342]{p.\,\pageref*{nt:342}} \\[1pt]
+$N,J$ & Number of attainable counts and number of pairs separated by two. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:346]{p.\,\pageref*{nt:346}} \\[1pt]
+$N',J'$ & The same two statistics after the next prescribed increment. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:350]{p.\,\pageref*{nt:350}} \\[1pt]
+$\E[\,\cdot\mid U]$ & Conditional expectation over the fresh row given the current set. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:350]{p.\,\pageref*{nt:350}} \\[1pt]
+$(\cdot)_+$ & Positive part, used to count adjacent pairs within a target. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:364]{p.\,\pageref*{nt:364}} \\[1pt]
+$g$ & Geometric gap separating the end of one target interval from the start of the next. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:373]{p.\,\pageref*{nt:373}} \\[1pt]
+$a,b$ & Rounding amounts at the right and left endpoints in the pair calculation. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:374]{p.\,\pageref*{nt:374}} \\[1pt]
+$c,\lambda$ & Weight on adjacent pairs and contraction factor of the weighted count. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:385]{p.\,\pageref*{nt:385}} \\[1pt]
+$N-cJ$ & Weighted count that controls survival of a prescribed word. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:385]{p.\,\pageref*{nt:385}} \\[1pt]
+$e_i$ & Deficit of a prescribed increment from one. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:395]{p.\,\pageref*{nt:395}} \\[1pt]
+$\alpha$ & Allowed average deficit in the word count. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:396]{p.\,\pageref*{nt:396}} \\[1pt]
+$z$ & Weight between zero and one in the generating function for deficits. & \hyperref[sec:gap]{\S\,\ref*{sec:gap}}\enspace\hyperref[nt:397]{p.\,\pageref*{nt:397}} \\[1pt]
+$W(j)$ & Formal first moment on a side beyond the cut at distance $j$. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:411]{p.\,\pageref*{nt:411}} \\[1pt]
+$j, y_+$ & Cut index and positive part of a real number $y$. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:411]{p.\,\pageref*{nt:411}} \\[1pt]
+$W(0)$ & First moment of the full formal height profile on one side. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:414]{p.\,\pageref*{nt:414}} \\[1pt]
+$\sum_{x>j} S_x(u_x)$ & Signed displacement from stacks strictly beyond the cut, stopped at $b$. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:414]{p.\,\pageref*{nt:414}} \\[1pt]
+$b^2$ & Square of the side length, the scale of its first moment. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:414]{p.\,\pageref*{nt:414}} \\[1pt]
+$\op(r)$ & Random error divided by the scale $r$ tends to zero in probability. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:420]{p.\,\pageref*{nt:420}} \\[1pt]
+$m,F$ & Block length and entering flux of the block. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:424]{p.\,\pageref*{nt:424}} \\[1pt]
+$m^2$ & Threshold for choosing the full block maximum instead of binary steps. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:425]{p.\,\pageref*{nt:425}} \\[1pt]
+$s_1$ & Height at the innermost site after the block choices. It adds one unit to the mass. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:429]{p.\,\pageref*{nt:429}} \\[1pt]
+$\text{block gain}$ & Increase of the flux from the outer to the inner edge of one block. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:431]{p.\,\pageref*{nt:431}} \\[1pt]
+$O_m(\cdot)$ & Order bound with implicit constant allowed to depend on $m$. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:443]{p.\,\pageref*{nt:443}} \\[1pt]
+$b^3$ & Scale of the variance bound for the sum of weighted block gains. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:443]{p.\,\pageref*{nt:443}} \\[1pt]
+$\alpha$ & Fraction of initial blocks used to attain the required flux. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:445]{p.\,\pageref*{nt:445}} \\[1pt]
+$\text{reference index}$ & First crossing time of the smallest candidate level. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:456]{p.\,\pageref*{nt:456}} \\[1pt]
+$H$ & Span of the candidate target levels for the row. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:461]{p.\,\pageref*{nt:461}} \\[1pt]
+$\epsilon,b$ & Extra margin per particle and resulting integer radius of the comparison interval. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:485]{p.\,\pageref*{nt:485}} \\[1pt]
+$\lceil\,\cdot\,\rceil$ & Rounding up to an integer. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:485]{p.\,\pageref*{nt:485}} \\[1pt]
+$n(b+1)^2/2$ & Upper bound on the expected number of topplings until stabilization or first exit. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:493]{p.\,\pageref*{nt:493}} \\[1pt]
+$n^2$ & Squared initial particle count, used as a scale for displacement errors. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:498]{p.\,\pageref*{nt:498}} \\[1pt]
+$+,-$ & Names for the side with the first excess and its opposite, after reflection if necessary. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:502]{p.\,\pageref*{nt:502}} \\[1pt]
+$K_\pm$ & Actual particle counts on the two open half-lines just before the first excess. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:503]{p.\,\pageref*{nt:503}} \\[1pt]
+$M_\pm(j)$ & Actual first moments on each side with the cut at distance $j$. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:504]{p.\,\pageref*{nt:504}} \\[1pt]
+$W_\pm(j), C_\pm$ & Moments and total masses of the two prescribed certificates. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:505]{p.\,\pageref*{nt:505}} \\[1pt]
+$R_j(u_j)$ & Prescribed number sent outward across the cut at site $j$. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:508]{p.\,\pageref*{nt:508}} \\[1pt]
+$C+L_1(u_1)$ & Formal injection from the origin into a side. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:512]{p.\,\pageref*{nt:512}} \\[1pt]
+$\delta, j$ & Small positive fraction of $n$ and the resulting cut distance, rounded down. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:524]{p.\,\pageref*{nt:524}} \\[1pt]
+$\lfloor\,\cdot\,\rfloor$ & Rounding down to an integer. & \hyperref[sec:lower]{\S\,\ref*{sec:lower}}\enspace\hyperref[nt:524]{p.\,\pageref*{nt:524}} \\[1pt]
+$C_b^\star$ & Maximum mass of a certificate with only zero and one as formal heights on a side of length $b$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:547]{p.\,\pageref*{nt:547}} \\[1pt]
+$\mathrm P$ & A binary certificate viewed as a path in the real rows. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:550]{p.\,\pageref*{nt:550}} \\[1pt]
+$i,x=b+1-i$ & Row index from the outside and corresponding distance from the origin. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:551]{p.\,\pageref*{nt:551}} \\[1pt]
+$r_i^P,v_i^P$ & Outward and inward counts of path P in row $i$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:551]{p.\,\pageref*{nt:551}} \\[1pt]
+$q_i^P$ & Outward flux on the bond leaving the corresponding site. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:551]{p.\,\pageref*{nt:551}} \\[1pt]
+$v_0^P,q_1^P$ & Boundary inputs, both zero. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:555]{p.\,\pageref*{nt:555}} \\[1pt]
+$v_{i-1}^P$ & Inward count carried by the binary path into row $i$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:555]{p.\,\pageref*{nt:555}} \\[1pt]
+$q_b^P$ & Last flux of a binary certificate, equal to its mass minus the height at site one. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:556]{p.\,\pageref*{nt:556}} \\[1pt]
+$\mathrm A$ & A second path whose prefix can be joined to a suffix of P. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$v_i^A,r_i^A,q_i^A$ & Inward and outward counts and flux of path A. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$v_{i-1}^A$ & Inward coordinate before taking the crossing step along A. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:561]{p.\,\pageref*{nt:561}} \\[1pt]
+$B$ & Outward level above which the stationary and real rows are coupled. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:578]{p.\,\pageref*{nt:578}} \\[1pt]
+$\log$ & Natural logarithm. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:578]{p.\,\pageref*{nt:578}} \\[1pt]
+$O(\cdot)$ & Order bound up to a constant independent of the growing scale. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:585]{p.\,\pageref*{nt:585}} \\[1pt]
+$V(k)$ & Inward coordinate at the first retained crossing of the integer $k$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:591]{p.\,\pageref*{nt:591}} \\[1pt]
+$c$ & Absolute constant in the bound for the second moment of the crossing error. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:592]{p.\,\pageref*{nt:592}} \\[1pt]
+$F,v_0$ & Prescribed initial flux and inward coordinate of a stationary comparison path. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:607]{p.\,\pageref*{nt:607}} \\[1pt]
+$q_0,k_i$ & Initial flux and target for the first crossing in row $i$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:608]{p.\,\pageref*{nt:608}} \\[1pt]
+$t,v_t$ & Row time and inward coordinate after that many rows. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:609]{p.\,\pageref*{nt:609}} \\[1pt]
+$e_i$ & Expected absolute inward coordinate at row $i$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:615]{p.\,\pageref*{nt:615}} \\[1pt]
+$e_{i-1}$ & Mean absolute inward coordinate in the preceding row. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:615]{p.\,\pageref*{nt:615}} \\[1pt]
+$c'$ & Constant in the recursive bound on $e_i$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:621]{p.\,\pageref*{nt:621}} \\[1pt]
+$d_i'$ & Deterministic upper bound on the flux of P in row $i$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:630]{p.\,\pageref*{nt:630}} \\[1pt]
+$Y_i,Y_0$ & Common upper bound on inward counts of the allowed paths, starting at zero. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:631]{p.\,\pageref*{nt:631}} \\[1pt]
+$Y_{i-1}$ & Upper bound carried into the next real row. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:631]{p.\,\pageref*{nt:631}} \\[1pt]
+$G_{i,j}$ & Number of inward half steps before the $j$th outward half step since the previous one in real row $i$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:635]{p.\,\pageref*{nt:635}} \\[1pt]
+$\operatorname{Var}(Y_t)$ & Variance of the real row bound at time $t$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:643]{p.\,\pageref*{nt:643}} \\[1pt]
+$\gamma$ & Tolerance in the upper bound for the maximum binary mass per site. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:651]{p.\,\pageref*{nt:651}} \\[1pt]
+$\delta,F$ & Small fraction of $b$ and the rounded initial flux used for comparison. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:654]{p.\,\pageref*{nt:654}} \\[1pt]
+$h,T$ & Grid spacing and one positive multiple on the comparison grid. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:655]{p.\,\pageref*{nt:655}} \\[1pt]
+$v_0$ & Starting inward coordinate chosen to force a crossing just after grid point $T$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:658]{p.\,\pageref*{nt:658}} \\[1pt]
+$v_T^A,v_{T+h}^A$ & Coordinates of the stationary comparison at consecutive grid points. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:662]{p.\,\pageref*{nt:662}} \\[1pt]
+$D_b$ & Stationary maximum gain over all $b$ rows. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:667]{p.\,\pageref*{nt:667}} \\[1pt]
+$\epsilon$ & Extra margin per row in the simultaneous upper bound for the stationary optima. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:668]{p.\,\pageref*{nt:668}} \\[1pt]
+$\tau$ & First row at which the flux of P reaches $B$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:671]{p.\,\pageref*{nt:671}} \\[1pt]
+$B+(i-T+h)_+$ & Deterministic flux envelope when $T$ is the grid point at or just after $\tau$. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:674]{p.\,\pageref*{nt:674}} \\[1pt]
+$v_{T+h}^P$ & Inward coordinate of the binary path at the later grid point. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:678]{p.\,\pageref*{nt:678}} \\[1pt]
+$h^2$ & Squared grid spacing, the scale of separation between paths. & \hyperref[sec:upper]{\S\,\ref*{sec:upper}}\enspace\hyperref[nt:684]{p.\,\pageref*{nt:684}} \\[1pt]
+$C_0^\star$ & Maximum binary mass on an empty side, set to zero. & \hyperref[sec:endpoints]{\S\,\ref*{sec:endpoints}}\enspace\hyperref[nt:710]{p.\,\pageref*{nt:710}} \\[1pt]
+$\eta$ & Tolerance used both to round endpoint distances and to bound masses on the grid. & \hyperref[sec:endpoints]{\S\,\ref*{sec:endpoints}}\enspace\hyperref[nt:713]{p.\,\pageref*{nt:713}} \\[1pt]
+$a$ & Limiting distance on either side per initial particle, $1/(2\rho)$. & \hyperref[sec:endpoints]{\S\,\ref*{sec:endpoints}}\enspace\hyperref[nt:725]{p.\,\pageref*{nt:725}} \\[1pt]
+$M$ & Distance between the two absorbing sites of the driven chain. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:734]{p.\,\pageref*{nt:734}} \\[1pt]
+$0,M$ & Sink sites. An addition there disappears immediately. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:734]{p.\,\pageref*{nt:734}} \\[1pt]
+$\pi_M$ & Stationary distribution of the stable configuration on the interior sites. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:737]{p.\,\pageref*{nt:737}} \\[1pt]
+$S_{M-1}$ & Number of particles in the interior under that stationary law. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:738]{p.\,\pageref*{nt:738}} \\[1pt]
+$t_M(\varepsilon)$ & Mixing time from the worst initial stable configuration at tolerance $\varepsilon$. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:738]{p.\,\pageref*{nt:738}} \\[1pt]
+$\varepsilon$ & Fixed error tolerance between zero and one. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:740]{p.\,\pageref*{nt:740}} \\[1pt]
+$\text{total variation}$ & Half the sum of absolute differences of the two probability mass functions. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:741]{p.\,\pageref*{nt:741}} \\[1pt]
+$X_m$ & Optimal score in the driven interval construction with $m$ columns. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:754]{p.\,\pageref*{nt:754}} \\[1pt]
+$L_i,R_i$ & First and second retained coordinates of a column in the interval construction. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:759]{p.\,\pageref*{nt:759}} \\[1pt]
+$I_{L_i}$ & Permitted second coordinates at the chosen first coordinate. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:759]{p.\,\pageref*{nt:759}} \\[1pt]
+$s_i$ & Slope in column $i$ of the interval construction. It is the flux in the row notation. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:768]{p.\,\pageref*{nt:768}} \\[1pt]
+$R_0,s_0$ & Initial second coordinate and slope, both set to zero. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:768]{p.\,\pageref*{nt:768}} \\[1pt]
+$y_{i-1}$ & Slope increment contributing to the score, with upper bound one. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:768]{p.\,\pageref*{nt:768}} \\[1pt]
+$s_m$ & Last column slope, equal to the interval score along the chosen path. & \hyperref[sec:driven]{\S\,\ref*{sec:driven}}\enspace\hyperref[nt:774]{p.\,\pageref*{nt:774}} \\[1pt]
+\end{longtable}
+\endgroup
+
+\end{document}
